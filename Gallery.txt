@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery Project</title>
+
+    <style>
+      
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1 { text-align: center; margin-bottom: 30px; }
+
+.gallery-container {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    overflow: hidden; 
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px; 
+    display: block;
+    object-fit: cover; 
+    
+    transition: transform 0.4s ease;
+}
+
+
+.gallery-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05); 
+}
+
+
+.lightbox {
+    display: none; 
+    position: fixed;
+    z-index: 100; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    padding-top: 50px;
+}
+
+.lightbox-content {
+    position: relative;
+    margin: auto;
+    width: 90%;
+    max-width: 900px;
+}
+
+#lightbox-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+    transition: opacity 0.2s ease-in-out; 
+}
+
+
+.close-btn, .prev, .next {
+    cursor: pointer; 
+    color: white; 
+    font-weight: bold; 
+    transition: 0.3s;
+    user-select: none;
+}
+
+.close-btn {
+    position: absolute; 
+    top: 15px; 
+    right: 35px; 
+    font-size: 40px; 
+}
+
+.prev, .next {
+    position: absolute; 
+    top: 50%; 
+    padding: 16px; 
+    margin-top: -50px; 
+    font-size: 25px;
+}
+
+.next { right: 0; }
+.prev { left: 0; }
+
+.prev:hover, .next:hover, .close-btn:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+
+@media (max-width: 600px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <h1>IMAGES</h1>
+
+    <div class="gallery-container">
+        <div class="gallery-item" onclick="openLightbox(0)">
+            <img src="https://picsum.photos/id/1072/400/300" alt="Vehicle">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(0)">
+            <img src="https://picsum.photos/id/1018/400/300" alt="Forest path">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+            <img src="https://picsum.photos/id/1025/400/300" alt="Pug dog">
+        </div>
+    
+        <div class="gallery-item" onclick="openLightbox(3)">
+            <img src="https://picsum.photos/id/237/400/300" alt="Dog looking">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+            <img src="https://picsum.photos/id/1000/400/300" alt="Beach sunset">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+            <img src="https://picsum.photos/id/1084/400/300" alt="Person on cliff">
+        </div>
+    </div>
+
+    <div id="myLightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+            <img id="lightbox-img" src="" alt="Lightbox View">
+            <a class="next" onclick="changeImage(1)">&#10095;</a>
+        </div>
+    </div>
+
+    <script>
+    
+let currentImageIndex = 0;
+
+const imageElements = document.querySelectorAll('.gallery-item img');
+const imageSources = Array.from(imageElements).map(img => img.src);
+const totalImages = imageSources.length;
+
+const lightbox = document.getElementById('myLightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+
+function changeImage(step) {
+   
+    lightboxImg.style.opacity = 0.3; 
+
+   
+   
+    setTimeout(() => {
+        lightboxImg.src = imageSources[currentImageIndex];
+        lightboxImg.style.opacity = 1; 
+    }, 100); 
+}
+
+    </script>
+</body>
+</html>
